@@ -1,107 +1,134 @@
-# VoxelCraft
+# VoxelCraft 2.0
 
-VoxelCraft es un prototipo de sandbox voxel 3D estilo Minecraft escrito en C++ y OpenGL, pensado para compilarse en **Embarcadero Dev-C++** (MinGW) en Windows.
-
-> Nota honesta: este proyecto es una base técnica impresionante y funcional (motor voxel, generación procedural, renderizado 3D, edición de mundo, guardado/carga), no una copia 1:1 completa de Minecraft. Está diseñado para ser un punto de partida sólido y presentable.
+VoxelCraft es un juego sandbox de bloques en 3D, inspirado en Minecraft, escrito en C++17 con OpenGL y la API de Windows. Las texturas, los sonidos y la música se generan al arrancar, así que no necesita archivos externos.
 
 ## Características
 
-- Mundo voxel 3D procedural (ruido tipo Perlin)
-- Sistema de chunks para renderizado eficiente
-- Cámara en primera persona (mouse + WASD)
-- Colocación y destrucción de bloques
-- Múltiples tipos de bloques (pasto, tierra, piedra, arena, agua, madera, hojas, ladrillo, tablones)
-- Texturas procedurales generadas en tiempo de ejecución (sin assets externos)
-- Iluminación por cara + niebla + ciclo día/noche
-- Selección de bloque con resaltado
-- Colisión básica y gravedad/salto
-- HUD con punto de mira, bloque seleccionado y FPS
-- Guardado y carga del mundo (`world.vcx`)
-- Proyecto listo para Dev-C++ (`VoxelCraft.dev`)
-
-## Controles
-
-- `W A S D` moverse, `Mouse` mirar, `Espacio` saltar / nadar / salir del agua
-- `Ctrl` correr, `Shift` agacharse o bajar
-- Clic izquierdo romper (o espantar animales), clic derecho colocar
-- `1-9` o rueda: elegir bloque, `E` inventario
-- `F` o doble `Espacio`: volar (solo creativo)
-- `Esc` pausa, `F11` pantalla completa, `F1` ayuda, `F3` datos
-
-## Partidas
-
-Tres mundos, en modo Creativo o Supervivencia (vida, caida, ahogo, cactus e inventario limitado).
-El juego guarda solo cada 45 s, al pausar y al salir, en `%APPDATA%\VoxelCraft`, con copia `.bak`.
-Los `world.vcx` de versiones anteriores no se cargan.
-
-Graficos "Altos" (sombras y rayos de sol) requieren OpenGL 2.0 con framebuffers.
-Si va lento, bajar Graficos o Distancia en Ajustes.
+- Mundo procedural con biomas de pradera, bosque, pinar, desierto y nieve.
+- 20 tipos de bloques, inventario y barra rápida de 9 casillas.
+- Modos Creativo y Supervivencia (caídas, ahogo, cactus e inventario limitado).
+- Animales: conejo, venado, pato y zorro.
+- Ciclo de día y noche de 15 minutos.
+- Tres mundos independientes con guardado automático.
+- Ajustes de distancia, sensibilidad, gráficos, sonido, música y pantalla completa.
 
 ## Requisitos
 
-- Windows 7/10/11
-- Embarcadero Dev-C++ 6.3+ (o Dev-C++ con MinGW compatible)
-- Librerías de Windows/OpenGL incluidas con MinGW: `opengl32`, `glu32`, `gdi32`, `winmm`
+### Para compilar
 
-## Compilación en Embarcadero Dev-C++
+| Requisito | Detalle |
+|---|---|
+| Sistema operativo | Windows 7, 10 u 11 |
+| IDE | Embarcadero Dev-C++ 6.3 |
+| Compilador | TDM-GCC 9.2.0 de 64 bits (u otro MinGW-w64 con C++17) |
+| Estándar | C++17 |
+| Bibliotecas | `opengl32`, `glu32`, `gdi32`, `winmm` (incluidas en MinGW) |
 
-1. Abre **Embarcadero Dev-C++**.
-2. Ve a `File > Open Project or File...` y selecciona `VoxelCraft.dev`.
-3. Verifica en `Project > Project Options > Parameters > Linker` que existan:
-   - `-lopengl32`
-   - `-lglu32`
-   - `-lgdi32`
-   - `-lwinmm`
-4. En `Project > Project Options > Compiler`, recomendado:
-   - Estándar ISO C++: `GNU C++17` (o C++11 mínimo)
-   - Optimización: `-O2` (Release)
-5. Presiona `F11` (Compile & Run).
+No se necesitan GLFW, SDL, GLEW ni otras bibliotecas de terceros.
 
-### Compilación manual (MinGW g++)
+### Para jugar
 
-Desde la carpeta del proyecto:
+- Windows con controlador de video compatible con OpenGL.
+- Teclado y mouse.
+- Para los gráficos con shaders se requiere OpenGL 2.0 o superior; las sombras necesitan además soporte de framebuffers. Sin shaders, el juego usa gráficos bajos.
 
-```bash
-g++ -std=c++17 -O2 -DUNICODE -D_UNICODE -Isrc src/main.cpp src/platform_win32.cpp src/world.cpp src/renderer.cpp src/player.cpp src/texture.cpp src/sound.cpp src/gfx.cpp src/mobs.cpp src/storage.cpp -o VoxelCraft.exe -lopengl32 -lglu32 -lgdi32 -lwinmm
+## Compilación en Dev-C++
+
+1. Descomprime el proyecto en una carpeta.
+2. Abre Dev-C++ y carga `VoxelCraft.dev`.
+3. Selecciona el compilador **TDM-GCC 9.2.0 64-bit Release**.
+4. Comprueba en las opciones del proyecto que el enlazador incluya `-lopengl32 -lglu32 -lgdi32 -lwinmm` (ya vienen configuradas).
+5. Pulsa **F11** (*Ejecutar → Compilar y Ejecutar*).
+
+El ejecutable `VoxelCraft.exe` se genera en la carpeta del proyecto.
+
+### Compilación por línea de comandos
+
+Con `g++` en el `PATH`, desde la carpeta del proyecto:
+
+```bat
+g++ -std=c++17 -O2 -DUNICODE -D_UNICODE -Isrc src/main.cpp src/platform_win32.cpp src/world.cpp src/renderer.cpp src/player.cpp src/texture.cpp src/sound.cpp src/gfx.cpp src/mobs.cpp src/storage.cpp -o VoxelCraft.exe -mwindows -lopengl32 -lglu32 -lgdi32 -lwinmm
 ```
+
+También puedes ejecutar `build_mingw.bat`, que deja el ejecutable en `bin\`.
+
+## Capturas
+
+### 1. Proyecto compilado sin errores
+
+![Dev-C++ con player.h abierto y el registro de compilación](docs/01-proyecto-compilado.png)
+
+Dev-C++ muestra `player.h`, donde se define la clase `Player` (posición, cámara, vuelo, modo de juego e inventario). En el registro inferior se ve que la compilación terminó con **0 errores y 0 advertencias** en 39.38 segundos, y generó un ejecutable de 3.23 MiB.
+
+### 2. Compilar y ejecutar
+
+![Menú Ejecutar con la opción Compilar y Ejecutar resaltada](docs/02-compilar-y-ejecutar.png)
+
+En el menú **Ejecutar**, la opción **Compilar y Ejecutar** (F11) compila los cambios y abre el juego.
+
+### 3. Menú principal
+
+![Menú principal de VoxelCraft con tres mundos](docs/03-menu-principal.png)
+
+Se puede elegir entre tres mundos; "Nuevo" indica que la casilla está libre. El botón **Mundos nuevos** alterna entre Creativo y Supervivencia. En el fondo se ve el paisaje con la cámara girando.
+
+En la captura la ventana es pequeña, por lo que no se ven el título ni los botones **Ajustes** y **Salir**. Al agrandar la ventana aparecen.
+
+### 4. Dentro de la partida
+
+![Partida en modo creativo con la ayuda de controles y la barra de bloques](docs/04-en-partida.png)
+
+Partida en modo Creativo. A la izquierda está la ayuda de controles (se oculta con F1), en el centro el punto de mira y abajo la barra rápida, con **Tablones** seleccionado en la casilla 5.
+
+## Controles
+
+| Tecla o botón | Acción |
+|---|---|
+| W A S D | Moverse |
+| Mouse | Mirar |
+| Espacio | Saltar o nadar |
+| Ctrl | Correr |
+| Shift | Caminar despacio o bajar |
+| Clic izquierdo | Romper bloque o espantar animal |
+| Clic derecho | Colocar bloque |
+| 1–9 o rueda | Elegir bloque |
+| E | Inventario |
+| F o doble Espacio | Volar (solo en Creativo) |
+| F1 | Mostrar u ocultar la ayuda |
+| F3 | Datos en pantalla |
+| F11 | Pantalla completa |
+| Esc | Pausa |
+
+## Guardado
+
+El juego guarda cada 45 segundos, al pausar y al salir, en `%APPDATA%\VoxelCraft`, y conserva copias `.bak`. Los archivos `world.vcx` de versiones anteriores no se cargan.
+
+## Solución de problemas
+
+- **`cannot find -lopengl32`:** el compilador está incompleto. Selecciona TDM-GCC o reinstala Dev-C++.
+- **No se pudo iniciar OpenGL:** actualiza el controlador de video.
+- **El juego va lento:** en **Ajustes**, baja los gráficos o la distancia de visión.
 
 ## Estructura del proyecto
 
 ```text
 VoxelCraft/
-├── VoxelCraft.dev          # Proyecto de Embarcadero Dev-C++
-├── README.md
+├── VoxelCraft.dev          Proyecto de Dev-C++
+├── Makefile.win
+├── build_mingw.bat
 ├── BUILDING.md
+├── README.md
+├── docs/                   Capturas
 └── src/
-    ├── main.cpp            # Bucle principal del juego
-    ├── common.h            # Tipos/utilidades comunes
-    ├── math3d.h            # Matemática 3D y ruido procedural
-    ├── platform.h          # Interfaz de plataforma
-    ├── platform_win32.cpp  # Ventana Win32, input, contexto OpenGL
-    ├── world.h/.cpp        # Mundo voxel, chunks, generación y edición
-    ├── renderer.h/.cpp     # Render OpenGL, cámara, HUD
-    ├── player.h/.cpp       # Jugador, física y controles
-    └── texture.h/.cpp      # Atlas de texturas procedural
+    ├── main.cpp            Bucle principal y menús
+    ├── common.h            Constantes y tipos de bloques
+    ├── math3d.h            Matemática 3D
+    ├── platform*           Ventana, entrada y contexto OpenGL
+    ├── world.*             Generación y edición del mundo
+    ├── renderer.* gfx.*    Dibujo, interfaz y shaders
+    ├── player.*            Física y supervivencia
+    ├── mobs.*              Animales
+    ├── texture.*           Texturas procedurales
+    ├── sound.*             Sonido y música
+    └── storage.*           Guardado y ajustes
 ```
-
-## Notas de arquitectura (DevOps/ingeniería)
-
-- Separación por módulos (plataforma, mundo, render, jugador).
-- Build reproducible con proyecto Dev-C++ y comando CLI.
-- Código C++ estándar con dependencias mínimas del sistema.
-- Formato de guardado binario versionado simple.
-- Configuración por constantes centralizadas (`common.h`) para ajustar rendimiento/calidad.
-
-## Ideas de extensión
-
-- Iluminación por luz propagada (light propagation)
-- Biomas y árboles
-- Agua con transparencia y animación
-- Inventario y crafting
-- Multijugador (cliente/servidor)
-- Sonido (OpenAL / WinMM)
-- Carga de texturas PNG y shaders GLSL
-
-## Licencia
-
-Uso libre para fines educativos y demostrativos internos.
