@@ -1,0 +1,55 @@
+# Project: VoxelCraft
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = src/main.o src/platform_win32.o src/world.o src/renderer.o src/player.o src/texture.o src/sound.o src/gfx.o src/mobs.o src/storage.o
+LINKOBJ  = src/main.o src/platform_win32.o src/world.o src/renderer.o src/player.o src/texture.o src/sound.o src/gfx.o src/mobs.o src/storage.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib" -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib" -static-libgcc -mwindows -lopengl32 -lglu32 -lgdi32 -lwinmm
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"src"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++" -I"src"
+BIN      = VoxelCraft.exe
+CXXFLAGS = $(CXXINCS) -DUNICODE -D_UNICODE -std=c++17 -O2 -Wall -Wextra -Isrc
+CFLAGS   = $(INCS) -DUNICODE -D_UNICODE -std=c++17 -O2 -Wall -Wextra -Isrc
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\DevCpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+src/main.o: src/main.cpp
+	$(CPP) -c src/main.cpp -o src/main.o $(CXXFLAGS)
+
+src/platform_win32.o: src/platform_win32.cpp
+	$(CPP) -c src/platform_win32.cpp -o src/platform_win32.o $(CXXFLAGS)
+
+src/world.o: src/world.cpp
+	$(CPP) -c src/world.cpp -o src/world.o $(CXXFLAGS)
+
+src/renderer.o: src/renderer.cpp
+	$(CPP) -c src/renderer.cpp -o src/renderer.o $(CXXFLAGS)
+
+src/player.o: src/player.cpp
+	$(CPP) -c src/player.cpp -o src/player.o $(CXXFLAGS)
+
+src/texture.o: src/texture.cpp
+	$(CPP) -c src/texture.cpp -o src/texture.o $(CXXFLAGS)
+
+src/sound.o: src/sound.cpp
+	$(CPP) -c src/sound.cpp -o src/sound.o $(CXXFLAGS)
+
+src/gfx.o: src/gfx.cpp
+	$(CPP) -c src/gfx.cpp -o src/gfx.o $(CXXFLAGS)
+
+src/mobs.o: src/mobs.cpp
+	$(CPP) -c src/mobs.cpp -o src/mobs.o $(CXXFLAGS)
+
+src/storage.o: src/storage.cpp
+	$(CPP) -c src/storage.cpp -o src/storage.o $(CXXFLAGS)
